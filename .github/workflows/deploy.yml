@@ -1,0 +1,59 @@
+name: Publish Docusaurus
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: documentation-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Check site URL and assets
+        run: |
+          test -s build/index.html
+          grep -Fq '/documentation/assets/' build/index.html || {
+            echo 'Check baseUrl in docusaurus.config.js. Expected /documentation/'
+            exit 1
+          }
+          if grep -Fq '/documentation/documentation/docs/' build/index.html; then
+            echo 'Product links contain a duplicate baseUrl.'
+            exit 1
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./build
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
