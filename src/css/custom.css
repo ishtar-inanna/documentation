@@ -1,0 +1,350 @@
+/* ========================================
+   1. Design tokens
+======================================== */
+
+:root {
+  --ifm-color-primary: #006861;
+  --ifm-color-primary-dark: #005d57;
+  --ifm-color-primary-darker: #005852;
+  --ifm-color-primary-darkest: #004842;
+  --ifm-color-primary-light: #00736b;
+  --ifm-color-primary-lighter: #00786f;
+  --ifm-color-primary-lightest: #00877d;
+
+  --ifm-font-family-base: 'Segoe UI', system-ui, sans-serif;
+
+  --portal-background: #f4f7fa;
+  --portal-surface: #ffffff;
+  --portal-border: #dae3eb;
+  --portal-heading: #112943;
+  --portal-text: #526579;
+  --portal-accent: #006861;
+  --portal-icon-background: #e1f6f2;
+
+  --portal-radius: 12px;
+  --portal-max-width: 1200px;
+  --portal-gap: 24px;
+
+  --ifm-navbar-height: 68px;
+  --ifm-navbar-shadow: none;
+}
+
+
+/* ========================================
+   2. Dark theme
+======================================== */
+
+[data-theme='dark'] {
+  --ifm-color-primary: #67e2d1;
+
+  --portal-background: #101d2c;
+  --portal-surface: #17293b;
+  --portal-border: #34485a;
+  --portal-heading: #eff7ff;
+  --portal-text: #bdcddd;
+  --portal-accent: #67e2d1;
+  --portal-icon-background: #164344;
+}
+
+
+/* ========================================
+   3. Global layout
+======================================== */
+
+.documentation-home {
+  flex: 1;
+  background: var(--portal-background);
+}
+
+.portal-container {
+  width: 90%;
+  max-width: var(--portal-max-width);
+  margin-inline: auto;
+}
+
+
+/* ========================================
+   4. Navigation
+======================================== */
+
+.navbar {
+  background: var(--portal-surface);
+  border-bottom: 1px solid var(--portal-border);
+}
+
+.navbar__title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.navbar__link {
+  font-size: 15px;
+}
+
+
+/* ========================================
+   5. Hero
+======================================== */
+
+.documentation-hero {
+  padding: 64px 0;
+
+  background: linear-gradient(
+    110deg,
+    #0c203b,
+    #143759
+  );
+}
+
+.documentation-hero__title {
+  margin-bottom: 16px;
+
+  color: #ffffff;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+}
+
+.documentation-hero__description {
+  margin-bottom: 32px;
+
+  color: #d5e2ef;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+
+/* ========================================
+   6. Search bar
+======================================== */
+
+.search-bar {
+  position: relative;
+  max-width: 560px;
+}
+
+.search-bar__icon {
+  position: absolute;
+  top: 50%;
+  left: 18px;
+
+  color: #526579;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search-bar__input {
+  width: 100%;
+  padding: 16px 18px 16px 50px;
+
+  background: #ffffff;
+  color: #112943;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.search-bar__input:focus {
+  outline: 3px solid #67e2d1;
+  outline-offset: 3px;
+}
+
+
+/* ========================================
+   7. Manuals section
+======================================== */
+
+.manuals-section {
+  padding: 48px 0 80px;
+}
+
+.manuals-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.manuals-section__header h2 {
+  margin: 0;
+
+  color: var(--portal-heading);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.manuals-section__header span {
+  color: var(--portal-text);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.manuals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--portal-gap);
+}
+
+
+/* ========================================
+   8. Manual cards
+======================================== */
+
+.manual-card {
+  display: flex;
+  flex-direction: column;
+
+  padding: 28px;
+
+  background: var(--portal-surface);
+  border: 1px solid var(--portal-border);
+  border-radius: var(--portal-radius);
+
+  color: var(--portal-heading);
+  text-decoration: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.manual-card:hover {
+  border-color: var(--portal-accent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+  text-decoration: none;
+  transform: translateY(-4px);
+}
+
+.manual-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 24px;
+}
+
+.manual-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  background: var(--portal-icon-background);
+  color: var(--portal-accent);
+
+  border-radius: 10px;
+}
+
+.manual-card__arrow {
+  color: var(--portal-text);
+  transition: color 0.2s ease;
+}
+
+.manual-card:hover .manual-card__arrow {
+  color: var(--portal-accent);
+}
+
+.manual-card__title {
+  margin-bottom: 8px;
+
+  color: var(--portal-heading);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.manual-card__description {
+  margin: 0;
+
+  color: var(--portal-text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+
+/* ========================================
+   9. Empty state
+======================================== */
+
+.manuals-empty {
+  padding: 64px 24px;
+  text-align: center;
+}
+
+.manuals-empty p {
+  color: var(--portal-text);
+}
+
+
+/* ========================================
+   10. Documentation pages
+======================================== */
+
+.markdown {
+  line-height: 1.75;
+}
+
+.markdown h1 {
+  font-size: 40px;
+  letter-spacing: -1px;
+}
+
+.markdown h2 {
+  margin-top: 40px;
+  font-size: 28px;
+}
+
+.markdown h3 {
+  font-size: 22px;
+}
+
+
+/* ========================================
+   11. Responsive layout
+======================================== */
+
+@media (max-width: 996px) {
+  .manuals-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .manuals-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .documentation-hero {
+    padding: 40px 0;
+  }
+
+  .manuals-section {
+    padding: 32px 0;
+  }
+
+  .manual-card {
+    padding: 20px;
+  }
+
+  .manuals-section__header h2 {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manual-card {
+    transition: none;
+  }
+
+  .manual-card:hover {
+    transform: none;
+  }
+}

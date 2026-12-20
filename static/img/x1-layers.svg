@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 320" fill="none">
+<defs>
+<pattern id="grid" width="56" height="28" patternUnits="userSpaceOnUse"><path d="M0 14 28 0 56 14 28 28Z" stroke="#78c5ed" opacity=".18"/></pattern>
+<linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".4" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<mask id="m"><rect width="510" height="320" fill="url(#fade)"/></mask>
+<linearGradient id="a" x2="1" y2="1"><stop stop-color="#32cabc" stop-opacity=".64"/><stop offset="1" stop-color="#194a72" stop-opacity=".82"/></linearGradient>
+<g id="plate" stroke="#74e6db"><path fill="#163e5c" d="M112 112v10l140 70 140-70v-10"/><path fill="url(#a)" d="M112 112l140-70 140 70-140 70Z"/><path d="M252 182v10"/></g></defs>
+<rect width="510" height="320" fill="url(#grid)" mask="url(#m)"/>
+<use href="#plate" y="90"/><use href="#plate" y="45"/><use href="#plate"/>
+<path stroke="#bffff6" d="m160 112 90-45 91 45-90 45Z M196 108l58-29m-41 37 58-29m-41 37 35-17"/>
+<path stroke="#99ddd9" stroke-dasharray="4 5" d="M112 81v154M392 81v154M252 160v145M252 10v56"/>
+<g fill="#87fff0"><circle cx="112" cy="112" r="4"/><circle cx="392" cy="112" r="4"/><circle cx="252" cy="182" r="4"/></g></svg>
